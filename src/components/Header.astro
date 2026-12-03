@@ -1,27 +1,207 @@
-<header class="sticky top-0 z-20 border-b border-[#24313a]/10 bg-[#24313a] text-white shadow-[0_12px_30px_rgba(23,33,43,0.12)]">
-  <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 md:px-8">
-    <a class="flex items-center gap-3 px-2 py-1" href="#me" aria-label="Leonibel Segura, inicio">
-      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[10px] font-bold tracking-[0.08em] text-[#24313a]">LS</span>
-      <span class="hidden text-sm font-semibold tracking-[-0.02em] sm:inline">Leonibel Segura</span>
-    </a>
+---
+const pathname = Astro.url.pathname
+const isBlog = pathname.startsWith('/blog')
+const homePrefix = pathname === '/' ? '' : '/'
 
-    <nav aria-label="Navegación principal" class="flex items-center gap-1 rounded-xl border border-white/15 bg-[#17212b]/30 p-1">
-      <a class="group hidden items-center gap-2 rounded-lg px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/60 transition hover:bg-white/10 hover:text-white sm:flex sm:px-4" href="#me">
-        <span class="text-[9px] text-[#2f6fed]">00</span>
-        About
-      </a>
-      <a class="group flex items-center gap-2 rounded-lg px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/60 transition hover:bg-white/10 hover:text-white sm:px-4" href="#experiencia">
-        <span class="text-[9px] text-[#2f6fed]">01</span>
-        Experience
-      </a>
-      <a class="group flex items-center gap-2 rounded-lg px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/60 transition hover:bg-white/10 hover:text-white sm:px-4" href="#proyectos">
-        <span class="text-[9px] text-[#2f6fed]">02</span>
-        Projects
-      </a>
-      <a class="ml-1 flex items-center gap-2 rounded-lg border border-[#2f6fed] bg-[#2f6fed] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#5a8bf2] sm:ml-2 sm:px-4" href="mailto:leonibel.ramirez@gmail.com">
-        <span class="hidden sm:inline">Let's talk</span>
-        <span class="sm:hidden">Contact</span>
-      </a>
-    </nav>
-  </div>
+const links = [
+	{ href: `${homePrefix}#about`, label: 'About', index: '00', section: true },
+	{ href: `${homePrefix}#work`, label: 'Work', index: '01', section: true },
+	{ href: `${homePrefix}#experience`, label: 'Experience', index: '02', section: true },
+	{ href: `${homePrefix}#signals`, label: 'Signals', index: '03', section: true },
+	{ href: '/blog', label: 'Blog', index: '04', section: false },
+]
+
+const homeHref = isBlog ? '/' : '#top'
+---
+
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-50">
+	<div class="nav-shell mx-auto flex max-w-[1560px] items-center justify-between gap-4 border-b border-transparent px-4 py-3.5 md:px-8 md:py-4">
+		<a href={homeHref} class="group flex items-center gap-3" aria-label="Leonibel Segura — home">
+			<span class="flex h-10 w-10 items-center justify-center bg-ink font-mono text-[12px] font-bold tracking-[0.02em] text-acid transition-transform duration-500 group-hover:rotate-[-8deg]">
+				LS
+			</span>
+			<span class="flex flex-col leading-none">
+				<span class="text-[15px] font-semibold tracking-[-0.03em]">Leonibel Segura</span>
+				<span class="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-smoke">Backend engineer</span>
+			</span>
+		</a>
+
+		<nav aria-label="Primary" class="hidden items-center gap-8 lg:flex">
+			{
+				links.map((link) => (
+					<a
+						href={link.href}
+						data-nav-link={link.section ? '' : undefined}
+						data-nav-blog={link.section ? undefined : ''}
+						class="nav-link group inline-flex items-baseline gap-1.5 text-[13px] font-medium text-ink/70 transition hover:text-ink"
+						aria-current={link.section ? 'false' : isBlog ? 'true' : 'false'}
+					>
+						<span class="font-mono text-[9px] text-ink/35 transition group-hover:text-ink/70">{link.index}</span>
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<div class="flex items-center gap-3">
+			<span class="hidden items-center gap-2 rounded-full border border-line bg-paper/60 px-3 py-1.5 text-[11px] font-medium text-ink/70 sm:inline-flex">
+				<span class="relative flex h-1.5 w-1.5">
+					<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-acidDeep opacity-60"></span>
+					<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-acidDeep"></span>
+				</span>
+				Open to work
+			</span>
+
+			<a
+				href="mailto:leonibel.ramirez@gmail.com"
+				class="group hidden items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[12px] font-semibold text-paper transition hover:bg-ink/85 md:inline-flex"
+			>
+				Let's talk
+				<svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<path d="M7 17 17 7" />
+					<path d="M7 7h10v10" />
+				</svg>
+			</a>
+
+			<button
+				type="button"
+				data-menu-toggle
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				class="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-[12px] font-semibold lg:hidden"
+			>
+				<span data-menu-label>Menu</span>
+				<span class="flex flex-col gap-[3px]">
+					<span class="block h-px w-4 bg-ink"></span>
+					<span class="block h-px w-4 bg-ink"></span>
+				</span>
+			</button>
+		</div>
+	</div>
 </header>
+
+<div id="mobile-menu" data-menu-panel class="fixed inset-0 z-[60] hidden bg-ink text-paper lg:hidden" aria-hidden="true">
+	<div class="absolute inset-x-0 top-0 flex items-center justify-between px-6 py-4">
+		<a href={homeHref} data-menu-link class="flex items-center gap-3" aria-label="Leonibel Segura — home">
+			<span class="flex h-10 w-10 items-center justify-center bg-acid font-mono text-[12px] font-bold tracking-[0.02em] text-ink">LS</span>
+			<span class="flex flex-col leading-none">
+				<span class="text-[15px] font-semibold tracking-[-0.03em] text-paper">Leonibel Segura</span>
+				<span class="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">Backend engineer</span>
+			</span>
+		</a>
+		<button type="button" data-menu-close class="rounded-full border border-white/20 px-4 py-2 text-[12px] font-semibold text-paper transition hover:border-white/50">
+			Close ×
+		</button>
+	</div>
+
+	<div class="flex h-full flex-col justify-between px-6 pb-8 pt-28">
+		<nav aria-label="Mobile" class="flex flex-col gap-2">
+			{
+				links.map((link, i) => (
+					<a href={link.href} data-menu-link class="group flex items-center justify-between border-b border-white/10 py-4" style={`transition-delay:${i * 60}ms`}>
+						<span class="flex items-baseline gap-3">
+							<span class="font-mono text-[11px] text-acid">{link.index}</span>
+							<span class="text-4xl font-medium tracking-[-0.05em] text-paper">{link.label}</span>
+						</span>
+						<svg class="h-5 w-5 text-white/40 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+							<path d="M5 12h14M13 6l6 6-6 6" />
+						</svg>
+					</a>
+				))
+			}
+		</nav>
+
+		<div class="space-y-4">
+			<p class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">Santo Domingo · DR</p>
+			<a href="mailto:leonibel.ramirez@gmail.com" class="inline-flex items-center gap-2 text-lg font-medium text-acid">
+				leonibel.ramirez@gmail.com
+			</a>
+			<div class="flex flex-wrap gap-4 border-t border-white/10 pt-5 text-sm text-white/50">
+				<a href="https://github.com/leonibeldev" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a>
+				<a href="https://x.com/srLeonibel" target="_blank" rel="noopener noreferrer" class="hover:text-white">X / Twitter</a>
+				<a href="https://www.linkedin.com/in/leonibel-segura-ramirez-14a7392a9/" target="_blank" rel="noopener noreferrer" class="hover:text-white">LinkedIn</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.site-header .nav-shell {
+		background: transparent;
+		transition:
+			background-color 0.4s ease,
+			border-color 0.4s ease,
+			backdrop-filter 0.4s ease,
+			box-shadow 0.4s ease;
+	}
+
+	.site-header.is-scrolled .nav-shell {
+		background: rgba(236, 235, 230, 0.82);
+		border-color: rgba(11, 11, 12, 0.12);
+		backdrop-filter: blur(18px) saturate(1.4);
+		-webkit-backdrop-filter: blur(18px) saturate(1.4);
+	}
+
+	.site-header.is-scrolled {
+		box-shadow: 0 1px 0 rgba(11, 11, 12, 0.04);
+	}
+
+	#mobile-menu.is-open {
+		display: block;
+		animation: menu-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@keyframes menu-in {
+		from {
+			opacity: 0;
+			clip-path: inset(0 0 100% 0);
+		}
+		to {
+			opacity: 1;
+			clip-path: inset(0 0 0 0);
+		}
+	}
+</style>
+
+<script>
+	const header = document.getElementById('site-header')
+	const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24)
+	onScroll()
+	window.addEventListener('scroll', onScroll, { passive: true })
+
+	const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')
+	const panel = document.querySelector<HTMLElement>('[data-menu-panel]')
+	const label = document.querySelector<HTMLElement>('[data-menu-label]')
+
+	const closeMenu = () => {
+		toggle?.setAttribute('aria-expanded', 'false')
+		panel?.classList.remove('is-open')
+		panel?.setAttribute('aria-hidden', 'true')
+		document.body.style.overflow = ''
+		if (label) label.textContent = 'Menu'
+	}
+
+	const openMenu = () => {
+		toggle?.setAttribute('aria-expanded', 'true')
+		panel?.classList.add('is-open')
+		panel?.setAttribute('aria-hidden', 'false')
+		document.body.style.overflow = 'hidden'
+		if (label) label.textContent = 'Close'
+	}
+
+	toggle?.addEventListener('click', () => {
+		const isOpen = toggle.getAttribute('aria-expanded') === 'true'
+		isOpen ? closeMenu() : openMenu()
+	})
+
+	panel?.querySelectorAll('[data-menu-link]').forEach((link) => link.addEventListener('click', closeMenu))
+	document.querySelector('[data-menu-close]')?.addEventListener('click', closeMenu)
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') closeMenu()
+	})
+
+	window.addEventListener('resize', () => {
+		if (window.innerWidth >= 1024) closeMenu()
+	})
+</script>

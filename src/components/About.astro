@@ -1,0 +1,145 @@
+---
+const capabilities = [
+	{
+		index: '01',
+		title: 'Backend & APIs',
+		description: 'Service design, REST contracts, authentication and domain logic that stays readable as it grows.',
+		items: ['Go', 'Java', 'Spring Boot', 'REST', 'Auth'],
+	},
+	{
+		index: '02',
+		title: 'Data & Storage',
+		description: 'Schemas, indexes and migrations thought through before the first slow query shows up in production.',
+		items: ['PostgreSQL', 'Modelling', 'Indexing', 'Caching'],
+	},
+	{
+		index: '03',
+		title: 'Infrastructure',
+		description: 'Containers, pipelines and observability. The unglamorous work that keeps releases calm.',
+		items: ['Docker', 'Linux', 'CI/CD', 'Monitoring'],
+	},
+	{
+		index: '04',
+		title: 'Product & Frontend',
+		description: 'Enough frontend range to ship the whole feature, not just the endpoint behind it.',
+		items: ['Vue', 'TypeScript', 'Tailwind', 'UX'],
+	},
+]
+
+const principles = ['Clarity over cleverness', 'Ship, measure, refine', 'Boring where it matters']
+---
+
+<section id="about" class="relative border-t border-line">
+	<div class="mx-auto max-w-[1560px] px-4 py-20 md:px-8 md:py-28">
+		<div class="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+			<div class="reveal">
+				<div class="relative mx-auto w-fit lg:mx-0">
+					<div class="relative h-52 w-52 overflow-hidden rounded-full border border-line bg-paper p-2 md:h-64 md:w-64">
+						<img
+							src="https://avatars.githubusercontent.com/u/62193026?v=4"
+							alt="Portrait of Leonibel Segura"
+							width="460"
+							height="460"
+							class="h-full w-full rounded-full object-cover grayscale transition duration-700 hover:grayscale-0"
+							loading="lazy"
+						/>
+					</div>
+
+					<div class="absolute -right-4 -top-4 h-24 w-24 animate-spin-slow">
+						<svg viewBox="0 0 100 100" class="h-full w-full">
+							<defs>
+								<path id="about-orbit" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+							</defs>
+							<text class="fill-ink/60 font-mono text-[7px] uppercase tracking-[0.32em]">
+								<textPath href="#about-orbit">Backend engineer · Santo Domingo ·</textPath>
+							</text>
+						</svg>
+					</div>
+
+					<span class="absolute -bottom-2 left-1/2 h-14 w-14 -translate-x-1/2 rounded-full border-4 border-bone bg-acid text-center font-mono text-[8px] font-bold uppercase leading-[1.2] tracking-[0.06em] text-ink">
+						<span class="flex h-full w-full items-center justify-center">LS<br />2026</span>
+					</span>
+				</div>
+
+				<div class="mt-10 border-t border-line pt-5">
+					<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-smoke">Based in</p>
+					<p class="mt-1 text-lg font-medium tracking-[-0.03em]">Santo Domingo, DR</p>
+					<p class="mt-1 text-[13px] text-smoke">Working remotely, worldwide.</p>
+				</div>
+
+				<div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-semibold">
+					<a href="/blog" class="link-line">Writing</a>
+					<a href="https://github.com/leonibeldev" target="_blank" rel="noopener noreferrer" class="link-line">GitHub</a>
+					<a href="https://x.com/srLeonibel" target="_blank" rel="noopener noreferrer" class="link-line">X</a>
+					<a href="https://www.linkedin.com/in/leonibel-segura-ramirez-14a7392a9/" target="_blank" rel="noopener noreferrer" class="link-line">LinkedIn</a>
+					<a href="https://www.mytechblog.dev/" target="_blank" rel="noopener noreferrer" class="link-line">MyTechBlog</a>
+				</div>
+			</div>
+
+			<div class="reveal" data-delay="1">
+				<p class="mb-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-smoke">
+					<span class="h-px w-8 bg-ink/30"></span>
+					00 / About
+				</p>
+
+				<h2 class="max-w-3xl text-[clamp(1.75rem,3.5vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.045em]">
+					I'm a backend engineer who cares about the parts users never see — the contracts, the
+					indexes, the failure states. Good software should feel
+					<span class="font-serif font-normal italic tracking-[-0.01em]">invisible</span>.
+				</h2>
+
+				<div class="mt-8 grid gap-5 text-[14px] leading-7 text-smoke md:grid-cols-2 md:gap-8">
+					<p>
+						My path into software was practical: freelance projects, database administration, then
+						backend services. That route made me value systems that are easy to reason about and
+						cheap to change.
+					</p>
+					<p>
+						Today I build products at Boheeo, where matching people is equal parts data modelling,
+						API design and empathy. I like small interfaces, explicit behaviour and logs that tell
+						the truth.
+					</p>
+				</div>
+
+				<div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5">
+					{principles.map((principle) => (
+						<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/55">
+							<span class="mr-2 text-acidDeep">✳</span>
+							{principle}
+						</span>
+					))}
+				</div>
+			</div>
+		</div>
+
+		<div class="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+			{
+				capabilities.map((capability, index) => (
+					<article class="reveal group relative bg-paper p-5 transition-colors duration-500 hover:bg-acid md:p-6" data-delay={String((index % 4) + 1)}>
+						<div class="flex items-start justify-between">
+							<span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/35 transition group-hover:text-ink/60">
+								{capability.index}
+							</span>
+							<span class="flex h-7 w-7 items-center justify-center rounded-full border border-line text-ink/40 transition duration-500 group-hover:border-ink/40 group-hover:text-ink">
+								<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<path d="M12 5v14M5 12h14" />
+								</svg>
+							</span>
+						</div>
+						<h3 class="mt-10 text-xl font-medium tracking-[-0.04em]">{capability.title}</h3>
+						<p class="mt-2 text-[12px] leading-6 text-ink/60 transition group-hover:text-ink/75">
+							{capability.description}
+						</p>
+						<div class="mt-4 flex flex-wrap gap-1.5">
+							{capability.items.map((item) => (
+								<span class="rounded-full border border-ink/15 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-ink/55">
+									{item}
+								</span>
+							))}
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

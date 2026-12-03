@@ -1,0 +1,229 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import { formatPostDate, readingTime } from '../../lib/blog'
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => !data.draft)
+	return posts.map((post) => ({
+		params: { slug: post.slug },
+		props: { post },
+	}))
+}
+
+type Props = {
+	post: CollectionEntry<'blog'>
+}
+
+const { post } = Astro.props
+const { Content, headings } = await post.render()
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+)
+
+const postIndex = allPosts.findIndex((item) => item.slug === post.slug)
+const newer = postIndex > 0 ? allPosts[postIndex - 1] : undefined
+const older = postIndex < allPosts.length - 1 ? allPosts[postIndex + 1] : undefined
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3)
+const minutes = readingTime(post.body)
+---
+
+<Layout title={`${post.data.title} — Leonibel Segura`} description={post.data.description}>
+	<article class="relative">
+		<header class="border-b border-line">
+			<div class="mx-auto max-w-[1560px] px-4 pb-14 pt-28 md:px-8 md:pb-20 md:pt-36">
+				<div class="reveal flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-smoke">
+					<a href="/blog" class="link-line">Blog</a>
+					<span class="text-ink/20">/</span>
+					<span>{post.data.tags[0] ?? 'Note'}</span>
+				</div>
+
+				<div class="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+					<div>
+						<p class="reveal mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-smoke" data-delay="1">
+							<time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate)}</time>
+							<span class="text-ink/20">·</span>
+							<span>{minutes} min read</span>
+							{post.data.updatedDate && (
+								<>
+									<span class="text-ink/20">·</span>
+									<span>Updated {formatPostDate(post.data.updatedDate)}</span>
+								</>
+							)}
+						</p>
+
+						<h1 class="reveal max-w-5xl text-[clamp(2.4rem,5.8vw,5.6rem)] font-medium leading-[0.94] tracking-[-0.07em] text-balance" data-delay="2">
+							{post.data.title}
+						</h1>
+
+						<p class="reveal mt-6 max-w-2xl text-base leading-7 text-ink/60 md:text-lg md:leading-8" data-delay="3">
+							{post.data.description}
+						</p>
+					</div>
+
+					<div class="reveal flex flex-wrap gap-2 lg:max-w-[18rem] lg:justify-end" data-delay="3">
+						{post.data.tags.map((tag) => (
+							<span class="rounded-full border border-line px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink/55">
+								{tag}
+							</span>
+						))}
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<div class="mx-auto max-w-[1180px] px-4 py-14 md:px-8 md:py-20">
+			<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+				<div class="min-w-0">
+					{
+						toc.length > 1 && (
+							<details class="mb-10 rounded-xl border border-line bg-paper p-4 lg:hidden">
+								<summary class="cursor-pointer font-mono text-[10px] uppercase tracking-[0.16em] text-smoke">
+									On this page
+								</summary>
+								<nav aria-label="Table of contents" class="mt-4 flex flex-col gap-2 border-l border-line">
+									{toc.map((heading) => (
+										<a
+											href={`#${heading.slug}`}
+											class:list={[
+												'block border-l-2 border-transparent py-1 text-[12px] leading-5 text-smoke transition hover:text-ink',
+												heading.depth === 3 ? 'pl-7' : 'pl-4',
+											]}
+										>
+											{heading.text}
+										</a>
+									))}
+								</nav>
+							</details>
+						)
+					}
+
+					<div class="prose prose-blog max-w-[46rem]">
+						<Content />
+					</div>
+
+					<div class="mt-14 flex flex-wrap items-center gap-2 border-t border-line pt-6">
+						{post.data.tags.map((tag) => (
+							<span class="rounded-full border border-line px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink/55">
+								{tag}
+							</span>
+						))}
+					</div>
+
+					{
+						(older || newer) && (
+							<div class="mt-10 grid gap-4 sm:grid-cols-2">
+								{older && (
+									<a href={`/blog/${older.slug}/`} class="group rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-ink/30">
+										<p class="font-mono text-[9px] uppercase tracking-[0.16em] text-smoke">Previous note</p>
+										<p class="mt-3 text-lg font-medium leading-snug tracking-[-0.03em]">{older.data.title}</p>
+									</a>
+								)}
+								{newer && (
+									<a href={`/blog/${newer.slug}/`} class="group rounded-2xl border border-line bg-paper p-5 text-left transition-colors hover:border-ink/30 sm:text-right">
+										<p class="font-mono text-[9px] uppercase tracking-[0.16em] text-smoke">Next note</p>
+										<p class="mt-3 text-lg font-medium leading-snug tracking-[-0.03em]">{newer.data.title}</p>
+									</a>
+								)}
+							</div>
+						)
+					}
+
+					<div class="mt-12 rounded-2xl border border-line bg-paper p-6 md:p-8">
+						<div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+							<div class="flex items-center gap-4">
+								<img
+									src="https://avatars.githubusercontent.com/u/62193026?v=4"
+									alt="Leonibel Segura"
+									width="56"
+									height="56"
+									class="h-14 w-14 rounded-full border border-line object-cover grayscale"
+									loading="lazy"
+								/>
+								<div>
+									<p class="text-[15px] font-semibold tracking-[-0.02em]">Leonibel Segura</p>
+									<p class="mt-1 text-[12px] leading-5 text-smoke">
+										Backend developer at Boheeo. Writing about APIs, data and the systems behind products.
+									</p>
+								</div>
+							</div>
+							<a href="/blog" class="link-line shrink-0 text-[12px] font-semibold">All notes</a>
+						</div>
+					</div>
+				</div>
+
+				<aside class="hidden lg:block">
+					<div class="sticky top-28">
+						<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-smoke">On this page</p>
+						<nav aria-label="Table of contents" class="mt-4 border-l border-line">
+							{toc.map((heading) => (
+								<a
+									href={`#${heading.slug}`}
+									class:list={[
+										'block border-l-2 border-transparent py-1.5 text-[12px] leading-5 text-smoke transition hover:border-ink/30 hover:text-ink',
+										heading.depth === 3 ? 'pl-7' : 'pl-4',
+									]}
+								>
+									{heading.text}
+								</a>
+							))}
+						</nav>
+
+						<div class="mt-8 rounded-xl border border-line bg-paper p-4">
+							<p class="font-mono text-[9px] uppercase tracking-[0.16em] text-smoke">Share</p>
+							<a
+								href={`https://x.com/intent/tweet?text=${encodeURIComponent(post.data.title)}`}
+								data-share-x
+								data-share-title={post.data.title}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="mt-3 inline-flex items-center gap-2 text-[12px] font-semibold"
+							>
+								Post on X
+								<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<path d="M7 17 17 7" />
+									<path d="M7 7h10v10" />
+								</svg>
+							</a>
+						</div>
+					</div>
+				</aside>
+			</div>
+		</div>
+	</article>
+</Layout>
+
+<script>
+	const shareLink = document.querySelector<HTMLAnchorElement>('[data-share-x]')
+	if (shareLink) {
+		const title = shareLink.dataset.shareTitle ?? document.title
+		shareLink.href = `https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(window.location.href)}`
+	}
+
+	document.querySelectorAll<HTMLElement>('.prose-blog pre').forEach((pre) => {
+		const button = document.createElement('button')
+		button.type = 'button'
+		button.className = 'code-copy'
+		button.textContent = 'Copy'
+		button.setAttribute('aria-label', 'Copy code')
+
+		button.addEventListener('click', async () => {
+			const code = pre.querySelector('code')?.innerText ?? ''
+			try {
+				await navigator.clipboard.writeText(code)
+				button.textContent = 'Copied'
+				window.setTimeout(() => {
+					button.textContent = 'Copy'
+				}, 1600)
+			} catch {
+				button.textContent = 'Failed'
+				window.setTimeout(() => {
+					button.textContent = 'Copy'
+				}, 1600)
+			}
+		})
+
+		pre.appendChild(button)
+	})
+</script>

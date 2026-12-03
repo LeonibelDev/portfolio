@@ -1,0 +1,177 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import { formatPostDate, readingTime } from '../../lib/blog'
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+)
+
+const featured = posts.find((post) => post.data.featured) ?? posts[0]
+const rest = featured ? posts.filter((post) => post.slug !== featured.slug) : posts
+---
+
+<Layout
+	title="Writing — Leonibel Segura"
+	description="Long-form notes on backend engineering, security, data and the systems behind products people trust."
+>
+	<section class="relative border-b border-line">
+		<div class="mx-auto max-w-[1560px] px-4 pb-14 pt-28 md:px-8 md:pb-20 md:pt-36">
+			<p class="reveal mb-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-smoke">
+				<span class="h-px w-8 bg-ink/30"></span>
+				Writing / Field notes
+			</p>
+
+			<div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+				<h1 class="reveal max-w-5xl text-[clamp(3rem,8vw,8rem)] font-medium leading-[0.86] tracking-[-0.075em]" data-delay="1">
+					Notes on
+					<span class="font-serif font-normal italic tracking-[-0.02em]">systems</span>,
+					security and the web.
+				</h1>
+
+				<p class="reveal max-w-sm text-sm leading-7 text-smoke lg:pb-2" data-delay="2">
+					Long-form thinking on backend architecture, authentication, data modelling and the
+					unglamorous details that make software dependable.
+				</p>
+			</div>
+
+			<div class="reveal mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-smoke" data-delay="3">
+				<span><strong class="mr-1.5 text-base font-medium tracking-[-0.02em] text-ink">{posts.length}</strong>{posts.length === 1 ? 'post' : 'posts'}</span>
+				<span>Markdown-powered</span>
+				<span>Built at build time</span>
+				<a href="/#contact" class="link-line text-ink/70">Suggest a topic</a>
+			</div>
+		</div>
+	</section>
+
+	<div class="mx-auto max-w-[1560px] px-4 py-14 md:px-8 md:py-20">
+		{
+			featured ? (
+				<article class="reveal group">
+					<a
+						href={`/blog/${featured.slug}/`}
+						class="grid overflow-hidden rounded-[1.75rem] border border-line bg-paper transition-colors duration-500 hover:border-ink/30 lg:grid-cols-[0.92fr_1.08fr]"
+					>
+						<div class="order-1 flex flex-col justify-between gap-10 p-6 md:p-10">
+							<div>
+								<div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-smoke">
+									<span class="inline-flex items-center gap-2">
+										<span class="h-1.5 w-1.5 rounded-full bg-acidDeep"></span>
+										Latest note
+									</span>
+									<span class="text-ink/20">/</span>
+									<time datetime={featured.data.pubDate.toISOString()}>{formatPostDate(featured.data.pubDate)}</time>
+								</div>
+
+								<h2 class="mt-6 max-w-xl text-[clamp(2.15rem,4.4vw,4rem)] font-medium leading-[0.95] tracking-[-0.06em]">
+									{featured.data.title}
+								</h2>
+
+								<p class="mt-5 max-w-xl text-[14px] leading-7 text-smoke md:text-[15px]">
+									{featured.data.description}
+								</p>
+							</div>
+
+							<div class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+								<div class="flex flex-wrap gap-1.5">
+									{featured.data.tags.slice(0, 4).map((tag) => (
+										<span class="rounded-full border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-ink/55">
+											{tag}
+										</span>
+									))}
+								</div>
+								<span class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/55">
+									{readingTime(featured.body)} min read
+									<svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+										<path d="M7 17 17 7" />
+										<path d="M7 7h10v10" />
+									</svg>
+								</span>
+							</div>
+						</div>
+
+						<div class="order-2 overflow-hidden border-b border-line bg-paper p-4 md:p-8 lg:border-b-0 lg:border-l">
+							{featured.data.cover ? (
+								<img
+									src={featured.data.cover}
+									alt={featured.data.coverAlt ?? featured.data.title}
+									width="1000"
+									height="780"
+									class="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+									loading="eager"
+								/>
+							) : (
+								<div class="cover-grid flex h-full min-h-72 items-center justify-center bg-ink text-paper">
+									<span class="font-serif text-6xl italic">{featured.data.tags[0] ?? 'Note'}</span>
+								</div>
+							)}
+						</div>
+					</a>
+				</article>
+			) : (
+				<div class="rounded-[1.75rem] border border-dashed border-line bg-paper px-6 py-20 text-center">
+					<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-smoke">No posts yet</p>
+					<p class="mx-auto mt-3 max-w-md text-sm leading-7 text-smoke">
+						The first note is being written. In the meantime, the archive lives in
+						<code class="rounded border border-line bg-bone px-1.5 py-0.5 font-mono text-[11px] text-ink">src/content/blog</code>.
+					</p>
+				</div>
+			)
+		}
+
+		{
+			rest.length > 0 && (
+				<div class="mt-12">
+					<p class="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-smoke">Archive</p>
+					<div class="border-t border-line">
+						{rest.map((post, index) => (
+							<article class="reveal group border-b border-line" data-delay={String((index % 3) + 1)}>
+								<a href={`/blog/${post.slug}/`} class="grid gap-3 py-7 md:grid-cols-[9rem_1fr_auto] md:items-baseline md:gap-8">
+									<time datetime={post.data.pubDate.toISOString()} class="font-mono text-[10px] uppercase tracking-[0.14em] text-smoke">
+										{formatPostDate(post.data.pubDate)}
+									</time>
+									<div>
+										<h3 class="text-2xl font-medium tracking-[-0.045em] transition-colors group-hover:text-ink/60 md:text-3xl">
+											{post.data.title}
+										</h3>
+										<p class="mt-2 max-w-2xl text-[13px] leading-6 text-smoke">{post.data.description}</p>
+										<div class="mt-3 flex flex-wrap gap-1.5">
+											{post.data.tags.slice(0, 4).map((tag) => (
+												<span class="rounded-full border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-ink/50">
+													{tag}
+												</span>
+											))}
+										</div>
+									</div>
+									<div class="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/40">
+										<span>{readingTime(post.body)} min</span>
+										<svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+											<path d="M7 17 17 7" />
+											<path d="M7 7h10v10" />
+										</svg>
+									</div>
+								</a>
+							</article>
+						))}
+					</div>
+				</div>
+			)
+		}
+
+		<div class="mt-16 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between">
+			<div>
+				<p class="font-mono text-[10px] uppercase tracking-[0.18em] text-smoke">Keep the conversation going</p>
+				<p class="mt-2 max-w-md text-sm leading-7 text-smoke">
+					Want a note on a specific problem? Send the topic and I'll add it to the queue.
+				</p>
+			</div>
+			<a href="mailto:leonibel.ramirez@gmail.com" class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[12px] font-semibold text-paper transition hover:bg-ink/85">
+				Suggest a topic
+				<svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<path d="M7 17 17 7" />
+					<path d="M7 7h10v10" />
+				</svg>
+			</a>
+		</div>
+	</div>
+</Layout>

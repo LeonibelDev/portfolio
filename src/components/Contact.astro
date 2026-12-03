@@ -1,0 +1,121 @@
+---
+const socials = [
+	{ label: 'GitHub', href: 'https://github.com/leonibeldev', handle: '@leonibeldev' },
+	{ label: 'X', href: 'https://x.com/srLeonibel', handle: '@srLeonibel' },
+	{
+		label: 'LinkedIn',
+		href: 'https://www.linkedin.com/in/leonibel-segura-ramirez-14a7392a9/',
+		handle: 'in/leonibel',
+	},
+	{ label: 'MyTechBlog', href: 'https://www.mytechblog.dev/', handle: 'mytechblog.dev' },
+]
+
+const homePrefix = Astro.url.pathname === '/' ? '' : '/'
+
+const nav = [
+	{ label: 'About', href: `${homePrefix}#about` },
+	{ label: 'Work', href: `${homePrefix}#work` },
+	{ label: 'Experience', href: `${homePrefix}#experience` },
+	{ label: 'Signals', href: `${homePrefix}#signals` },
+	{ label: 'Blog', href: '/blog' },
+]
+---
+
+<footer id="contact" class="relative overflow-hidden border-t border-line">
+	<div class="mx-auto max-w-[1560px] px-4 md:px-8">
+		<div class="py-20 md:py-28">
+			<p class="reveal mb-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-smoke">
+				<span class="h-px w-8 bg-ink/30"></span>
+				04 / Contact
+			</p>
+
+			<div class="grid items-end gap-10 md:grid-cols-[1fr_auto]">
+				<h2 class="reveal text-[clamp(3rem,9.5vw,9.5rem)] font-medium leading-[0.82] tracking-[-0.075em]" data-delay="1">
+					Let's build<br />
+					something
+					<span class="font-serif font-normal italic tracking-[-0.02em]">reliable</span>.
+				</h2>
+
+				<a
+					href="mailto:leonibel.ramirez@gmail.com"
+					class="reveal group relative flex h-32 w-32 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-colors duration-500 hover:bg-acid hover:text-ink md:h-40 md:w-40"
+					data-delay="2"
+					aria-label="Email Leonibel Segura"
+				>
+					<span class="absolute inset-2 rounded-full border border-white/15 transition group-hover:border-ink/20"></span>
+					<span class="flex flex-col items-center gap-1.5">
+						<svg class="h-6 w-6 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+							<path d="M7 17 17 7" />
+							<path d="M7 7h10v10" />
+						</svg>
+						<span class="font-mono text-[8px] uppercase tracking-[0.2em]">Say hello</span>
+					</span>
+				</a>
+			</div>
+
+			<div class="reveal mt-10 flex flex-col gap-6 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between" data-delay="3">
+				<a href="mailto:leonibel.ramirez@gmail.com" class="link-line w-fit text-[15px] font-semibold">
+					leonibel.ramirez@gmail.com
+				</a>
+
+				<div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-smoke">
+					<span class="inline-flex items-center gap-2">
+						<span class="relative flex h-1.5 w-1.5">
+							<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-acidDeep opacity-50"></span>
+							<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-acidDeep"></span>
+						</span>
+						Open to work
+					</span>
+					<span data-clock>Santo Domingo</span>
+					<a href="#top" class="inline-flex items-center gap-1.5 text-ink/60 transition hover:text-ink">
+						Back to top
+						<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M12 19V5M6 11l6-6 6 6" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="grid gap-8 border-t border-line py-8 md:grid-cols-[1fr_auto_1fr] md:items-start">
+			<div>
+				<a href="#top" class="inline-flex items-center gap-3" aria-label="Leonibel Segura — home">
+					<span class="flex h-9 w-9 items-center justify-center bg-ink font-mono text-[11px] font-bold text-acid">LS</span>
+					<span class="text-[14px] font-semibold tracking-[-0.02em]">Leonibel Segura</span>
+				</a>
+				<p class="mt-4 max-w-xs text-[12px] leading-6 text-smoke">
+					Backend developer building reliable systems and product experiences. Available for
+					freelance and full-time roles.
+				</p>
+			</div>
+
+			<nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2 md:justify-center">
+				{nav.map((item) => (
+					<a href={item.href} class="text-[12px] font-medium text-ink/60 transition hover:text-ink">
+						{item.label}
+					</a>
+				))}
+			</nav>
+
+			<div class="grid grid-cols-2 gap-x-6 gap-y-2 md:justify-items-end">
+				{socials.map((social) => (
+					<a href={social.href} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 text-[12px] md:justify-end">
+						<span class="text-ink/60 transition group-hover:text-ink">{social.label}</span>
+						<span class="font-mono text-[9px] uppercase tracking-[0.08em] text-ink/30 transition group-hover:text-ink/60">{social.handle}</span>
+					</a>
+				))}
+			</div>
+		</div>
+
+		<div class="flex flex-col gap-2 border-t border-line py-6 font-mono text-[9px] uppercase tracking-[0.14em] text-smoke sm:flex-row sm:items-center sm:justify-between">
+			<p>© {new Date().getFullYear()} Leonibel Segura. All rights reserved.</p>
+			<p>Designed &amp; built with Astro, Tailwind &amp; Three.js</p>
+		</div>
+	</div>
+
+	<div class="pointer-events-none select-none overflow-hidden px-4 md:px-8" aria-hidden="true">
+		<p class="text-outline whitespace-nowrap text-center text-[clamp(4rem,18.5vw,20rem)] font-medium leading-[0.72] tracking-[-0.09em] opacity-20">
+			LEONIBEL
+		</p>
+	</div>
+</footer>

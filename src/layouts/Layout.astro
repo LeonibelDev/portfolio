@@ -1,12 +1,15 @@
 ---
-import "@fontsource-variable/onest"
+import '@fontsource-variable/onest'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
+import '../styles/global.css'
 
-import Header from "../components/Header.astro"
-import Footer from "../components/Footer.astro"
+import Header from '../components/Header.astro'
+import Contact from '../components/Contact.astro'
 
 interface Props {
-  title: string
-  description: string
+	title: string
+	description: string
 }
 
 const { description, title } = Astro.props
@@ -14,51 +17,180 @@ const { description, title } = Astro.props
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-  </head>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#ecebe6" />
+		<script is:inline>document.documentElement.classList.add('js')</script>
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<link rel="preconnect" href="https://avatars.githubusercontent.com" />
+		<link rel="preconnect" href="https://pbs.twimg.com" />
+		<title>{title}</title>
+	</head>
 
-  <body class="relative min-h-screen bg-[#f4f5f2] text-[#17212b] antialiased selection:bg-[#dbe7ff]">
-    <div class="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(47,111,237,0.06),_transparent_32%)]"></div>
-    </div>
+	<body class="noise relative overflow-x-hidden bg-bone text-ink antialiased">
+		<a href="#intro" class="sr-only z-[100] rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+		<div class="scroll-progress" id="scroll-progress"></div>
+		<div class="cursor-ring" aria-hidden="true"></div>
+		<div class="cursor-dot" aria-hidden="true"></div>
 
-    <Header />
-    <slot />
-    <Footer />
-  </body>
+		<Header />
+
+		<main id="top">
+			<slot />
+		</main>
+
+		<Contact />
+
+		<script>
+			const doc = document.documentElement
+			const progress = document.getElementById('scroll-progress')
+
+			const setProgress = () => {
+				const height = doc.scrollHeight - window.innerHeight
+				const value = height > 0 ? Math.min(window.scrollY / height, 1) : 0
+				if (progress) progress.style.transform = `scaleX(${value})`
+			}
+			setProgress()
+			window.addEventListener('scroll', setProgress, { passive: true })
+			window.addEventListener('resize', setProgress)
+
+			// Scroll reveals
+			const revealItems = document.querySelectorAll('.reveal')
+			if ('IntersectionObserver' in window) {
+				const revealObserver = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('is-visible')
+								revealObserver.unobserve(entry.target)
+							}
+						})
+					},
+					{ threshold: 0.08, rootMargin: '0px 0px -4% 0px' },
+				)
+				revealItems.forEach((item) => revealObserver.observe(item))
+			} else {
+				revealItems.forEach((item) => item.classList.add('is-visible'))
+			}
+
+			// Active nav section
+			const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
+			const sectionLinks = [...navLinks].filter((link) => (link.getAttribute('href') || '').includes('#'))
+			const sections = sectionLinks
+				.map((link) => {
+					const href = link.getAttribute('href') || ''
+					const hash = href.slice(href.indexOf('#') + 1)
+					return hash ? document.getElementById(hash) : null
+				})
+				.filter((section): section is HTMLElement => Boolean(section))
+
+			if (sections.length && 'IntersectionObserver' in window) {
+				const navObserver = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (!entry.isIntersecting) return
+							sectionLinks.forEach((link) => {
+								const href = link.getAttribute('href') || ''
+								const hash = href.slice(href.indexOf('#') + 1)
+								const active = hash === entry.target.id
+								link.setAttribute('aria-current', active ? 'true' : 'false')
+							})
+						})
+					},
+					{ threshold: 0.25, rootMargin: '-20% 0px -55% 0px' },
+				)
+				sections.forEach((section) => navObserver.observe(section))
+			}
+
+			// Time in Santo Domingo
+			const clocks = document.querySelectorAll<HTMLElement>('[data-clock]')
+			const renderClock = () => {
+				const time = new Intl.DateTimeFormat('en-US', {
+					hour: '2-digit',
+					minute: '2-digit',
+					hour12: false,
+					timeZone: 'America/Santo_Domingo',
+				}).format(new Date())
+				clocks.forEach((clock) => {
+					clock.textContent = `${time} AST`
+				})
+			}
+			renderClock()
+			window.setInterval(renderClock, 30000)
+
+			// Custom cursor
+			const finePointer = window.matchMedia('(pointer: fine)')
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+			if (finePointer.matches && !reduceMotion.matches) {
+				const dot = document.querySelector<HTMLElement>('.cursor-dot')
+				const ring = document.querySelector<HTMLElement>('.cursor-ring')
+				let mouseX = window.innerWidth / 2
+				let mouseY = window.innerHeight / 2
+				let ringX = mouseX
+				let ringY = mouseY
+				let raf = 0
+
+				document.body.classList.add('cursor-ready')
+
+				window.addEventListener(
+					'mousemove',
+					(event) => {
+						mouseX = event.clientX
+						mouseY = event.clientY
+						if (dot) dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`
+						if (!raf) raf = requestAnimationFrame(renderCursor)
+					},
+					{ passive: true },
+				)
+
+				const renderCursor = () => {
+					ringX += (mouseX - ringX) * 0.16
+					ringY += (mouseY - ringY) * 0.16
+					if (ring) ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`
+					if (Math.abs(mouseX - ringX) > 0.1 || Math.abs(mouseY - ringY) > 0.1) {
+						raf = requestAnimationFrame(renderCursor)
+					} else {
+						raf = 0
+					}
+				}
+
+				const interactive = 'a, button, [data-cursor], input, textarea, summary'
+				document.addEventListener('mouseover', (event) => {
+					if ((event.target as Element)?.closest(interactive)) document.body.classList.add('cursor-hover')
+				})
+				document.addEventListener('mouseout', (event) => {
+					if ((event.target as Element)?.closest(interactive)) document.body.classList.remove('cursor-hover')
+				})
+			}
+
+			// 3D tilt
+			if (finePointer.matches && !reduceMotion.matches) {
+				document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+					const strength = Number(card.dataset.tilt || 7)
+					card.addEventListener('pointermove', (event) => {
+						const rect = card.getBoundingClientRect()
+						const x = (event.clientX - rect.left) / rect.width - 0.5
+						const y = (event.clientY - rect.top) / rect.height - 0.5
+						card.style.setProperty('--rx', `${-y * strength}deg`)
+						card.style.setProperty('--ry', `${x * strength}deg`)
+						card.classList.add('is-tilting')
+					})
+					card.addEventListener('pointerleave', () => {
+						card.style.setProperty('--rx', '0deg')
+						card.style.setProperty('--ry', '0deg')
+						card.classList.remove('is-tilting')
+					})
+				})
+			}
+		</script>
+	</body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: light;
-  }
-
-  html {
-    font-family: "Onest Variable", system-ui, sans-serif;
-    scroll-behavior: smooth;
-    background: #f4f5f2;
-  }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    overscroll-behavior: none;
-  }
-
-  a {
-    text-decoration: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-</style>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" role="img" aria-labelledby="jwt-title jwt-desc">
+	<title id="jwt-title">Anatomy of a JWT and the token family</title>
+	<desc id="jwt-desc">A JWT is made of a header, payload and signature. JWS provides signing and integrity, JWE provides encryption and confidentiality, and a nested JWT combines both.</desc>
+
+	<defs>
+		<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+			<path d="M32 0H0V32" fill="none" stroke="#0b0b0c" stroke-opacity="0.045" />
+		</pattern>
+	</defs>
+
+	<rect x="20" y="20" width="960" height="740" rx="28" fill="#f6f5f1" />
+	<rect x="20" y="20" width="960" height="740" rx="28" fill="url(#grid)" />
+	<rect x="20" y="20" width="960" height="740" rx="28" fill="none" stroke="#d8d7d0" stroke-width="1.5" />
+
+	<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+		<text x="56" y="64" font-size="15" letter-spacing="4" fill="#6f6f69">JWT / TOKEN FAMILY</text>
+		<text x="944" y="64" font-size="15" letter-spacing="2" fill="#6f6f69" text-anchor="end">RFC 7519 · 7515 · 7516</text>
+	</g>
+
+	<g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+		<text x="56" y="116" font-size="46" font-weight="700" letter-spacing="-1.5" fill="#0b0b0c">Anatomy of a JWT</text>
+		<text x="56" y="148" font-size="18" fill="#6f6f69">Three base64url segments. A signature proves integrity, not secrecy.</text>
+	</g>
+
+	<g>
+		<rect x="56" y="184" width="264" height="88" rx="14" fill="#c9ff3d" />
+		<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+			<text x="72" y="208" font-size="12" letter-spacing="2" fill="#0b0b0c" opacity="0.55">HEADER</text>
+			<text x="72" y="238" font-size="18" fill="#0b0b0c">eyJhbGciOiJIUzI1NiJ9</text>
+			<text x="72" y="260" font-size="11" fill="#0b0b0c" opacity="0.55">alg</text>
+		</g>
+
+		<circle cx="320" cy="228" r="4" fill="#a8e600" />
+
+		<rect x="340" y="184" width="340" height="88" rx="14" fill="#ffffff" stroke="#d8d7d0" />
+		<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+			<text x="356" y="208" font-size="12" letter-spacing="2" fill="#6f6f69">PAYLOAD</text>
+			<text x="356" y="238" font-size="18" fill="#0b0b0c">eyJzdWIiOiJ1c2VyXzEyMyJ9</text>
+			<text x="356" y="260" font-size="11" fill="#6f6f69">claims</text>
+		</g>
+
+		<circle cx="686" cy="228" r="4" fill="#a8e600" />
+
+		<rect x="700" y="184" width="244" height="88" rx="14" fill="#0b0b0c" />
+		<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+			<text x="716" y="208" font-size="12" letter-spacing="2" fill="#c9ff3d" opacity="0.8">SIGNATURE</text>
+			<text x="716" y="238" font-size="18" fill="#f6f5f1">4f3c9a7e...</text>
+			<text x="716" y="260" font-size="11" fill="#f6f5f1" opacity="0.5">integrity</text>
+		</g>
+	</g>
+
+	<g>
+		<rect x="56" y="298" width="888" height="52" rx="12" fill="#ecebe6" />
+		<circle cx="76" cy="324" r="5" fill="#a8e600" />
+		<text x="92" y="330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#3f3f3b">Base64url is encoding, not encryption. Anyone holding the token can read the payload.</text>
+	</g>
+
+	<g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+		<text x="56" y="400" font-size="28" font-weight="700" letter-spacing="-0.8" fill="#0b0b0c">The token family</text>
+		<text x="56" y="426" font-size="16" fill="#6f6f69">Choose the variant that matches your threat model.</text>
+	</g>
+
+	<g>
+		<rect x="56" y="456" width="210" height="128" rx="16" fill="#0b0b0c" />
+		<text x="76" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#c9ff3d">CONTAINER</text>
+		<text x="76" y="532" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#f6f5f1">JWT</text>
+		<text x="76" y="558" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#f6f5f1" opacity="0.55">a set of claims</text>
+	</g>
+
+	<g stroke="#0b0b0c" stroke-opacity="0.25" stroke-width="2" fill="none">
+		<path d="M266 520H300" />
+		<path d="M300 500V620" />
+		<path d="M300 500H330" />
+		<path d="M300 620H330" />
+	</g>
+	<circle cx="330" cy="500" r="3" fill="#0b0b0c" fill-opacity="0.25" />
+	<circle cx="330" cy="620" r="3" fill="#0b0b0c" fill-opacity="0.25" />
+
+	<g>
+		<rect x="330" y="450" width="300" height="100" rx="14" fill="#ffffff" stroke="#d8d7d0" />
+		<text x="350" y="478" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#6f6f69">SIGNED · 3 PARTS</text>
+		<text x="350" y="512" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#0b0b0c">JWS</text>
+		<text x="350" y="536" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#6f6f69">Integrity + authenticity</text>
+	</g>
+
+	<g>
+		<rect x="330" y="570" width="300" height="100" rx="14" fill="#ffffff" stroke="#d8d7d0" />
+		<text x="350" y="598" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#6f6f69">ENCRYPTED · 5 PARTS</text>
+		<text x="350" y="632" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#0b0b0c">JWE</text>
+		<text x="350" y="656" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#6f6f69">Confidentiality + integrity</text>
+	</g>
+
+	<g>
+		<rect x="670" y="450" width="274" height="100" rx="14" fill="#ecebe6" stroke="#d8d7d0" stroke-dasharray="4 4" />
+		<text x="690" y="478" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#6f6f69">TYPICAL USE</text>
+		<text x="690" y="504" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0b0b0c">Access tokens</text>
+		<text x="690" y="526" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#6f6f69">OIDC ID tokens</text>
+		<text x="690" y="548" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#6f6f69">Service-to-service calls</text>
+	</g>
+
+	<g>
+		<rect x="670" y="570" width="274" height="100" rx="14" fill="#f1fad2" stroke="#a8e600" />
+		<text x="690" y="598" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f7a00">NESTED JWT</text>
+		<text x="690" y="632" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0b0b0c">JWS inside JWE</text>
+		<text x="690" y="656" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#5f7a00">confidential + verifiable</text>
+	</g>
+
+	<g>
+		<rect x="56" y="700" width="888" height="48" rx="10" fill="#0b0b0c" />
+		<text x="76" y="729" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#f6f5f1" opacity="0.7">JWA defines algorithms · JWK / JWKS publishes keys · compact serialization keeps tokens URL-safe</text>
+	</g>
+</svg>

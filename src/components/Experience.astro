@@ -1,34 +1,141 @@
 ---
-import ExperienceItem from "./ExperienceItem.astro"
+interface Role {
+	company: string
+	role: string
+	date: string
+	location: string
+	description: string
+	tags: string[]
+	href?: string
+	current?: boolean
+}
 
-const EXPERIENCE = [
-  {
-    date: "Jan 2023 – May 2026",
-    title: "Office Assistant (Billing & Payments) — Claro Dominicana",
-    description:
-      "Handled daily cash transactions exceeding USD 3,000, supported customer service operations, processed payments, and maintained accurate billing workflows in a high-volume environment.",
-  },
-  {
-    date: "Jan 2022 – Dec 2022",
-    title: "Web Developer — Gerdom S.A",
-    description:
-      "Managed database administration and backend logic for web applications, built performance-focused website features, and contributed to the core platform that supported ad-serving traffic demand.",
-  },
-  {
-    date: "Jan 2021 – Jan 2022",
-    title: "Freelance Web Developer",
-    description:
-      "Developed and maintained custom websites and web applications, implemented backend logic, databases, and APIs based on client requirements, and collaborated closely with clients to deliver maintainable solutions.",
-  },
+const roles: Role[] = [
+	{
+		company: 'Boheeo',
+		role: 'Backend Developer',
+		date: '2026 — Present',
+		location: 'Remote',
+		description:
+			'Building the backend behind a roommate-matching platform. I design profile, waitlist and compatibility APIs, model the data that powers matching, and keep service contracts clean, observable and fast to iterate on.',
+		tags: ['Backend', 'APIs', 'Data modelling', 'Docker', 'Product'],
+		href: 'https://boheeo.com',
+		current: true,
+	},
+	{
+		company: 'Claro Dominicana',
+		role: 'Office Assistant — Billing & Payments',
+		date: '2023 — 2026',
+		location: 'Santo Domingo, DR',
+		description:
+			'Handled daily cash transactions exceeding USD 3,000, supported customer service operations, processed payments and maintained accurate billing workflows in a high-volume environment.',
+		tags: ['Operations', 'Billing', 'Customer service'],
+	},
+	{
+		company: 'Gerdom S.A',
+		role: 'Web Developer',
+		date: '2022',
+		location: 'Santo Domingo, DR',
+		description:
+			'Managed database administration and backend logic for web applications, built performance-focused features and contributed to the core platform supporting ad-serving traffic demand.',
+		tags: ['Backend', 'Databases', 'Web performance'],
+	},
+	{
+		company: 'Freelance',
+		role: 'Full-stack Developer',
+		date: '2021 — 2022',
+		location: 'Remote',
+		description:
+			'Delivered custom websites and web applications end to end — backend logic, databases and APIs — collaborating directly with clients to ship maintainable solutions on real deadlines.',
+		tags: ['APIs', 'Databases', 'Client work'],
+	},
 ]
 ---
 
-<ol class="divide-y divide-[#d8dee2] border-y border-[#d8dee2]">
-  {
-    EXPERIENCE.map((experience, index) => (
-      <li class="group">
-        <ExperienceItem {...experience} index={index + 1} />
-      </li>
-    ))
-  }
-</ol>
+<section id="experience" class="relative border-t border-line">
+	<div class="mx-auto max-w-[1560px] px-4 py-20 md:px-8 md:py-28">
+		<div class="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+			<div class="reveal lg:sticky lg:top-28 lg:self-start">
+				<p class="mb-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-smoke">
+					<span class="h-px w-8 bg-ink/30"></span>
+					02 / Track record
+				</p>
+				<h2 class="text-[clamp(2.6rem,5vw,5rem)] font-medium leading-[0.9] tracking-[-0.07em]">
+					Where I've
+					<span class="font-serif font-normal italic tracking-[-0.02em]">built</span>.
+				</h2>
+				<p class="mt-6 max-w-sm text-[15px] leading-7 text-smoke">
+					A non-linear path from billing counters to backend services. Every stop taught me something about
+					systems, pressure and people — and it all compounds.
+				</p>
+
+				<div class="mt-8 flex w-fit items-center gap-3 rounded-2xl border border-line bg-paper/60 p-4 pr-6">
+					<span class="relative flex h-2.5 w-2.5">
+						<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-acidDeep opacity-50"></span>
+						<span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-acidDeep"></span>
+					</span>
+					<div>
+						<p class="font-mono text-[9px] uppercase tracking-[0.18em] text-smoke">Currently</p>
+						<p class="text-sm font-semibold">Backend Developer @ Boheeo</p>
+					</div>
+				</div>
+
+				<a href="https://www.linkedin.com/in/leonibel-segura-ramirez-14a7392a9/" target="_blank" rel="noopener noreferrer" class="link-line mt-8 text-[13px] font-semibold">
+					Full history on LinkedIn
+					<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<path d="M5 12h14M13 6l6 6-6 6" />
+					</svg>
+				</a>
+			</div>
+
+			<div>
+				{
+					roles.map((role, index) => (
+						<article class="reveal group relative border-t border-line py-7 first:border-t-0 first:pt-0 md:py-9" data-delay={String((index % 3) + 1)}>
+							<span class="absolute left-0 top-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-700 group-hover:scale-x-100"></span>
+							<div class="grid gap-4 md:grid-cols-[8.5rem_1fr] md:gap-8">
+								<div class="flex items-center gap-3 md:block">
+									<p class="font-mono text-[10px] uppercase tracking-[0.14em] text-smoke">{role.date}</p>
+									{role.current && (
+										<span class="inline-flex items-center gap-1.5 rounded-full bg-acid px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-ink md:mt-2">
+											Now
+										</span>
+									)}
+									<p class="ml-auto font-mono text-[9px] uppercase tracking-[0.12em] text-ink/35 md:ml-0 md:mt-2">{role.location}</p>
+								</div>
+
+								<div>
+									<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+										<h3 class="text-2xl font-medium tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-1 md:text-[1.9rem]">
+											{role.role}
+										</h3>
+										<span class="h-1 w-1 rounded-full bg-ink/25"></span>
+										{role.href ? (
+											<a href={role.href} target="_blank" rel="noopener noreferrer" class="text-[15px] font-semibold text-ink/70 underline decoration-acidDeep decoration-2 underline-offset-4 transition hover:bg-acid hover:text-ink">
+												{role.company}
+											</a>
+										) : (
+											<span class="text-[15px] font-semibold text-ink/70">{role.company}</span>
+										)}
+									</div>
+
+									<p class="mt-3 max-w-2xl text-[13px] leading-6 text-smoke md:text-[14px] md:leading-7">
+										{role.description}
+									</p>
+
+									<div class="mt-4 flex flex-wrap gap-1.5">
+										{role.tags.map((tag) => (
+											<span class="rounded-full border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-ink/50">
+												{tag}
+											</span>
+										))}
+									</div>
+								</div>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

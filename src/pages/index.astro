@@ -1,96 +1,19 @@
 ---
-import Layout from "../layouts/Layout.astro"
-import SectionContainer from "../components/SectionContainer.astro"
-import LinkedInIcon from "../components/icons/LinkedIn.astro"
-import SocialPill from "../components/SocialPill.astro"
-import GitHubIcon from "../components/icons/GitHub.astro"
-import MailIcon from "../components/icons/Mail.astro"
-import Experience from "../components/Experience.astro"
-import Briefcase from "../components/icons/Briefcase.astro"
-import CodeIcon from "../components/icons/Code.astro"
-import Projects from "../components/Projects.astro"
+import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Projects from '../components/Projects.astro'
+import Experience from '../components/Experience.astro'
+import XFeed from '../components/XFeed.astro'
 ---
 
 <Layout
-  title="Leonibel Segura | Full-Stack Developer"
-  description="Full-stack developer focused on backend architecture, APIs, databases, and scalable web products."
+	title="Leonibel Segura — Backend Developer"
+	description="Backend developer at Boheeo. I design APIs, data models and infrastructure with Go, Java/Spring and PostgreSQL — the invisible systems behind great products."
 >
-  <main class="px-4">
-    <SectionContainer class="pt-14 pb-20 md:pt-24 md:pb-28" id="me">
-      <div class="flex flex-col gap-12 md:gap-16">
-        
-
-        <div class="grid gap-10 md:grid-cols-[1.08fr_0.92fr] md:items-end md:gap-12">
-          <h1 class="text-[3rem] font-black uppercase leading-[0.86] tracking-[-0.08em] text-[#17212b] md:text-[5.5rem]">
-            Leonibel<br />Segura
-          </h1>
-
-          <div class="space-y-5 md:pb-1">
-            <p class="max-w-xl text-xl font-medium uppercase leading-[1.02] tracking-[-0.05em] text-[#24313a] md:text-[2rem]">
-              I build reliable backend systems and product experiences that solve real business problems.
-            </p>
-
-            <p class="max-w-md text-base leading-7 text-[#65717a]">
-              Full-stack developer focused on APIs, databases, and scalable web products. I bring
-              clear communication, practical problem-solving, and careful engineering to every project.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid gap-8 border-t border-[#d8dee2] pt-6 md:grid-cols-[1fr_auto] md:items-start md:gap-10">
-          <nav aria-label="Professional profiles" class="flex flex-wrap gap-3">
-            <SocialPill href="https://www.linkedin.com/in/leonibel-segura-ramirez-14a7392a9/">
-              <LinkedInIcon class="size-4 md:size-5" />
-              LinkedIn
-            </SocialPill>
-            <SocialPill href="https://github.com/leonibeldev">
-              <GitHubIcon class="size-4 md:size-5" />
-              GitHub
-            </SocialPill>
-            <SocialPill href="mailto:leonibel.ramirez@gmail.com">
-              <MailIcon class="size-4 md:size-5" />
-              leonibel.ramirez@gmail.com
-            </SocialPill>
-          </nav>
-
-          <div class="flex max-w-sm flex-wrap gap-2 text-sm text-[#65717a] md:justify-end">
-            <span class="rounded-full border border-[#d8dee2] bg-[#e9edf0] px-3 py-1.5 text-[#24313a]">Go</span>
-            <span class="rounded-full border border-[#d8dee2] bg-[#e9edf0] px-3 py-1.5 text-[#24313a]">Java</span>
-            <span class="rounded-full border border-[#d8dee2] bg-[#e9edf0] px-3 py-1.5 text-[#24313a]">Spring Boot</span>
-            <span class="rounded-full border border-[#d8dee2] bg-[#e9edf0] px-3 py-1.5 text-[#24313a]">PostgreSQL</span>
-            <span class="rounded-full border border-[#d8dee2] bg-[#e9edf0] px-3 py-1.5 text-[#24313a]">REST APIs</span>
-            <span class="rounded-full border border-[#d8dee2] bg-[#e9edf0] px-3 py-1.5 text-[#24313a]">Docker</span>
-          </div>
-        </div>
-      </div>
-    </SectionContainer>
-
-    <SectionContainer id="experiencia">
-      <div class="mb-8 flex items-end justify-between gap-4 border-b border-[#d8dee2] pb-4">
-        <div>
-          <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#65717a]">01 / Track record</p>
-          <h2 class="flex items-center gap-3 text-3xl font-semibold text-[#17212b]">
-            <Briefcase class="size-7 text-[#2f6fed]" />
-            Experience
-          </h2>
-        </div>
-        <span class="hidden text-right text-xs text-[#65717a] sm:block">How I have worked<br />and grown</span>
-      </div>
-      <Experience />
-    </SectionContainer>
-
-    <SectionContainer id="proyectos">
-      <div class="mb-8 flex items-end justify-between gap-4 border-b border-[#d8dee2] pb-4">
-        <div>
-          <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#65717a]">02 / Selected work</p>
-          <h2 class="flex items-center gap-3 text-3xl font-semibold text-[#17212b]">
-            <CodeIcon class="size-7 text-[#2f6fed]" />
-            Featured projects
-          </h2>
-        </div>
-        <span class="hidden text-right text-xs text-[#65717a] sm:block">Systems, products<br />and experiments</span>
-      </div>
-      <Projects />
-    </SectionContainer>
-  </main>
+	<Hero />
+	<About />
+	<Projects />
+	<Experience />
+	<XFeed />
 </Layout>
